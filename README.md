@@ -1,12 +1,18 @@
 # Silicon Labs ZigBee firmware builder repository
 
 > [!IMPORTANT]
-> Builds here are updated fairly fast after new changes/releases, hence, you can consider them somewhat similar to the difference between Zigbee2MQTT "normal" branch, and dev/edge branch.
-> Builds also purposely focus on the main needs of each firmware type (no cosmetic extras).
+> `Pre-release` builds are updated fairly fast after new SDK releases.
+> `Latest` builds usually come after a `Pre-release` has been available for a while and no issue is pending.
+>
+> Builds also purposely focus on the main needs of each firmware type (no unnecessary extras).
 
-This repository contains building tools and firmware releases for the most common ZigBee adapters.
+> [!TIP]
+> [Starting with SDK v2026.6.0](https://docs.silabs.com/sisdk-release-notes/2026.6.0/sisdk-release-notes-overview/#release-announcement), Silabs is considering June releases (`vyyyy.6.p`) as LTS ("recommended baseline for production" - 30-month maintenance), and December releases (`vyyyy.12.p`) as Interim ("for prototyping, early feature access, and development work" - 6-month maintenance).
+
+This repository contains building tools and firmware releases for the most common Zigbee and OpenThread Silabs adapters.
 
 It uses the Silicon Labs Simplicity SDK and proprietary Silicon Labs tools such as the Silicon Labs Configurator (slc) and the Simplicity Commander standalone utility.
+https://docs.silabs.com/sisdk-release-notes/2026.6.2/sisdk-release-notes-overview/
 
 ## Flashing
 
@@ -23,13 +29,6 @@ See https://www.zigbee2mqtt.io/guide/adapters/emberznet.html#firmware-flashing
 #### Model - special cases
 
 - `<model>-noled` => builds that disable the LEDs
-- `slzb06mu` => use `slzb06m`
-- `slzb06Mg24u` => use `slzb06Mg24`
-- `slzbmr1u` => use `slzb06m`
-- `slzbmr2u` => use `slzb06m`
-- `slzbmr3u` => use `slzb06Mg26u`
-- `slzbmr4u` => use `slzb06Mg26`
-- `slzbmr5u` => use `slzb06Mg24`
 
 #### Baudrate
 
@@ -90,8 +89,14 @@ Beware:
 - Increasing a config results in more memory allocated (varies based on the config). If too much memory is allocated for a board, the building of the firmware _should_ fail.
 - Use of `FF` for configs (e.g. `0xFF` -`255`- for uint8). These usually have special meaning and may have unintended consequences. Best to use 254 if wanting "max", else verify the actual stack config once flashed: https://github.com/Nerivec/ember-zli/wiki/Stack#get-stack-config-firmware-defaults
 - Some tables may not have any use (or very limited) in specific contexts (e.g. `zigbee_ncp` vs `zigbee_router`, group-heavy network, etc.), hence, changing sizes could result in wasted memory in that area.
-
+- Drastic changes in configs (especially around table sizes) may require clearing the NVM3. See https://github.com/Nerivec/ember-zli/wiki/Bootloader#clear-nvm3
 
 https://docs.silabs.com/zigbee/latest/sisdk-ezsp-reference-guide/
 
 https://docs.silabs.com/zigbee/latest/sisdk-ezsp-reference-guide/02-emberznet-serial-protocol#configuration-values
+
+> [!IMPORTANT]
+> The `workflow_dispatch` trigger in the build workflow allows to run the workflow from GitHub at will (in `Actions` tab).
+> It will use the specified GHCR image to build the firmware.
+> Using `Nerivec/silabs-firmware-builder` is fine (faster, no initial build).
+> However, if you change the `Dockerfile`, that will result in failure due to lack of permissions; in that case, you must specify your own fork.

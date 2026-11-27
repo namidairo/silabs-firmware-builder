@@ -1,24 +1,28 @@
-name: TubesZB BM24 Zigbee NCP
+name: TubesZB BM24 Zigbee Router
 device: EFR32MG24A420F1536IM48
-base_project: src/zigbee_ncp
+base_project: src/zigbee_router
 filename: "{manifest_name}_{sdk_version}_{fw_version}_{baudrate}_{fw_variant}"
-sdk: "simplicity_sdk:2025.12.2"
-toolchain: "12.2.1.20221205"
+sdk: "simplicity_sdk:2026.6.2"
+toolchain: "gcc:14.2.1"
 
 gbl:
-  fw_type: zigbee_ncp
+  fw_type: zigbee_router
   baudrate: 460800
-  fw_variant: hw_flow
+  fw_variant: sw_flow
 
 add_components:
   # Status
   - id: simple_led
     instance:
-      - board_activity
+      - led0
+  # BOOT
+  - id: simple_button
+    instance:
+      - btn1
 
 c_defines:
   SL_IOSTREAM_EUSART_VCOM_BAUDRATE: 460800
-  SL_IOSTREAM_EUSART_VCOM_FLOW_CONTROL_TYPE: SL_IOSTREAM_EUSART_UART_FLOW_CTRL_CTS_RTS
+  SL_IOSTREAM_EUSART_VCOM_FLOW_CONTROL_TYPE: SL_IOSTREAM_EUSART_UART_FLOW_CTRL_SOFT
 
   SL_IOSTREAM_EUSART_VCOM_PERIPHERAL: EUSART0
   SL_IOSTREAM_EUSART_VCOM_PERIPHERAL_NO: 0
@@ -35,11 +39,13 @@ c_defines:
   SL_IOSTREAM_EUSART_VCOM_RTS_PORT: SL_GPIO_PORT_A
   SL_IOSTREAM_EUSART_VCOM_RTS_PIN: 8
 
-  SL_IOSTREAM_EUSART_VCOM_RX_BUFFER_SIZE: 512
+  SL_SIMPLE_LED_LED0_POLARITY: SL_SIMPLE_LED_POLARITY_ACTIVE_LOW
+  SL_SIMPLE_LED_LED0_PORT: SL_GPIO_PORT_D
+  SL_SIMPLE_LED_LED0_PIN: 2
 
-  SL_SIMPLE_LED_BOARD_ACTIVITY_POLARITY: SL_SIMPLE_LED_POLARITY_ACTIVE_LOW
-  SL_SIMPLE_LED_BOARD_ACTIVITY_PORT: SL_GPIO_PORT_D
-  SL_SIMPLE_LED_BOARD_ACTIVITY_PIN: 2
+  SL_SIMPLE_BUTTON_BTN1_MODE: SL_SIMPLE_BUTTON_MODE_INTERRUPT
+  SL_SIMPLE_BUTTON_BTN1_PORT: SL_GPIO_PORT_A
+  SL_SIMPLE_BUTTON_BTN1_PIN: 0
 
   SL_CLOCK_MANAGER_HFXO_CTUNE: 92
 
